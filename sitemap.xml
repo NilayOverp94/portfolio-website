@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://nilayraj.netlify.app/</loc>
+    <lastmod>2026-07-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://nilayraj.netlify.app/nilay-raj-founder-jeelytics.webp</image:loc>
+      <image:title>Nilay Raj, Founder of JEElytics</image:title>
+      <image:caption>Nilay Raj, an 18-year-old AI Engineer, cybersecurity enthusiast, and Founder of the AI-powered EdTech platform JEElytics.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://nilayraj.netlify.app/nilay-raj-jeelytics-ai-edtech-platform-1.webp</image:loc>
+      <image:title>JEElytics AI EdTech Platform Dashboard</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://nilayraj.netlify.app/about.html</loc>
+    <lastmod>2026-07-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://nilayraj.netlify.app/nilay-raj-founder-jeelytics.webp</image:loc>
+      <image:title>About Nilay Raj</image:title>
+    </image:image>
+  </url>
+</urlset>

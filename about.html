@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Nilay Raj | AI Engineer, Founder of JEElytics</title>
+    <meta name="description" content="Learn about Nilay Raj â€” AI enthusiast, software developer, cybersecurity learner, founder of JEElytics, and Head of Business Development at Apyx. Based in New Delhi, India." />
+    <meta name="keywords" content="Nilay Raj, About Nilay Raj, JEElytics founder, AI developer India, cybersecurity student" />
+    <link rel="canonical" href="https://nilayraj.netlify.app/about.html" />
+
+    <meta property="og:site_name" content="Nilay Raj" />
+    <meta property="og:title" content="About Nilay Raj | AI Engineer &amp; Founder" />
+    <meta property="og:description" content="Nilay Raj is an Indian student, AI enthusiast, software developer, and the Founder of JEElytics." />
+    <meta property="og:url" content="https://nilayraj.netlify.app/about.html" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:image" content="https://nilayraj.netlify.app/nilay-raj-founder-jeelytics.webp" />
+    <meta name="application-name" content="Nilay Raj" />
+    <meta name="theme-color" content="#00f5ff" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="https://nilayraj.netlify.app/favicon.svg">
+    <link rel="icon" type="image/png" href="https://nilayraj.netlify.app/favicon.svg" sizes="32x32">
+    <link rel="apple-touch-icon" href="https://nilayraj.netlify.app/favicon.svg">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <!-- Schema.org BreadcrumbList -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type":"ListItem","position":1,"name":"Home","item":"https://nilayraj.netlify.app/"},
+        {"@type":"ListItem","position":2,"name":"About","item":"https://nilayraj.netlify.app/about.html"}
+      ]
+    }
+    </script>
+
+    <!-- Schema.org Article -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      "mainEntity": {
+        "@type": "Person",
+        "name": "Nilay Raj",
+        "url": "https://nilayraj.netlify.app",
+        "image": "https://nilayraj.netlify.app/nilay-raj-founder-jeelytics.webp",
+        "jobTitle": "AI Engineer & Founder",
+        "description": "Indian student, AI enthusiast, software developer, entrepreneur, and Founder of JEElytics.",
+        "alumniOf": "Bosscoder School of Technology",
+        "address": {"@type": "PostalAddress", "addressLocality": "New Delhi", "addressCountry": "IN"},
+        "sameAs": [
+          "https://www.linkedin.com/in/not-nilay-rv/",
+          "https://github.com/NilayOverp94",
+          "https://x.com/NilayRa0p",
+          "https://medium.com/@nilay_raj",
+          "https://instagram.com/not_nilay_rv",
+          "https://g.dev/nilayraj"
+        ]
+      }
+    }
+    </script>
+
+    <style>
+        :root {
+            --primary: #00f5ff;
+            --secondary: #7c3aed;
+            --accent: #ff00ff;
+            --bg-color: #030712;
+            --surface: rgba(255,255,255,0.03);
+            --glass: rgba(0,245,255,0.05);
+            --glass-border: rgba(0,245,255,0.2);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --font-heading: 'Orbitron', sans-serif;
+            --font-body: 'Space Grotesk', sans-serif;
+        }
+
+        * { margin:0; padding:0; box-sizing:border-box; }
+
+        body {
+            background: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            line-height: 1.8;
+        }
+
+        /* Scroll progress bar */
+        #scroll-progress {
+            position: fixed;
+            top: 0; left: 0;
+            height: 3px;
+            width: 0%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            z-index: 99999;
+            transition: width 0.1s linear;
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        /* CRT scanlines */
+        .scanlines {
+            position: fixed; top:0; left:0;
+            width:100vw; height:100vh;
+            background: linear-gradient(to bottom,rgba(255,255,255,0),rgba(255,255,255,0) 50%,rgba(0,0,0,0.08) 50%,rgba(0,0,0,0.08));
+            background-size: 100% 4px;
+            z-index: 9000;
+            pointer-events: none;
+            opacity: 0.5;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed; top:0; left:0; right:0;
+            display: flex; align-items:center; justify-content:space-between;
+            padding: 0 5%; height: 70px;
+            background: rgba(3,7,18,0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            z-index: 9000;
+        }
+
+        .nav-logo {
+            font-family: var(--font-heading);
+            font-size: 1.3rem;
+            color: var(--primary);
+            text-shadow: 0 0 15px var(--primary);
+            text-decoration: none;
+            letter-spacing: 3px;
+        }
+
+        .nav-back {
+            font-family: var(--font-heading);
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            letter-spacing: 2px;
+            border: 1px solid var(--glass-border);
+            padding: 8px 18px;
+            border-radius: 6px;
+            transition: all 0.3s;
+        }
+
+        .nav-back:hover {
+            color: var(--primary);
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(0,245,255,0.3);
+        }
+
+        /* Page wrapper */
+        .about-page {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 110px 5% 80px;
+        }
+
+        /* Page header */
+        .page-header {
+            margin-bottom: 3rem;
+            border-left: 3px solid var(--primary);
+            padding-left: 1.5rem;
+        }
+
+        .page-tag {
+            font-family: var(--font-heading);
+            font-size: 0.75rem;
+            color: var(--accent);
+            letter-spacing: 4px;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-title {
+            font-family: var(--font-heading);
+            font-size: clamp(1.8rem, 5vw, 3rem);
+            color: var(--primary);
+            text-shadow: 0 0 20px rgba(0,245,255,0.4);
+            line-height: 1.2;
+        }
+
+        .page-subtitle {
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        /* Content blocks */
+        .content-block {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(12px);
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .content-block:hover {
+            border-color: rgba(0,245,255,0.4);
+            box-shadow: 0 0 30px rgba(0,245,255,0.08);
+        }
+
+        .block-title {
+            font-family: var(--font-heading);
+            font-size: clamp(1rem, 3vw, 1.4rem);
+            color: var(--primary);
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .block-title i {
+            color: var(--accent);
+            font-size: 0.9em;
+        }
+
+        .content-block p {
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        .content-block p:last-child { margin-bottom: 0; }
+
+        /* Bullet list */
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 1rem;
+        }
+
+        .skill-list span {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            color: var(--primary);
+            letter-spacing: 0.5px;
+        }
+
+        /* Platform list for JEElytics */
+        .feature-list {
+            list-style: none;
+            margin-top: 0.8rem;
+        }
+
+        .feature-list li {
+            color: var(--text-muted);
+            padding: 5px 0;
+            padding-left: 1.4rem;
+            position: relative;
+            font-size: 0.95rem;
+        }
+
+        .feature-list li::before {
+            content: 'â€º';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        /* Back to top / footer */
+        .page-footer {
+            text-align: center;
+            padding: 3rem 0 1rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--glass-border);
+            margin-top: 3rem;
+        }
+
+        .page-footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        /* Highlight quote */
+        .highlight-quote {
+            border-left: 3px solid var(--accent);
+            padding: 1rem 1.5rem;
+            background: rgba(255,0,255,0.04);
+            border-radius: 0 8px 8px 0;
+            color: var(--text-main);
+            font-style: italic;
+            margin: 1rem 0;
+        }
+
+        /* Glowing particle BG */
+        #bg-about {
+            position: fixed;
+            top:0; left:0;
+            width:100%; height:100%;
+            z-index: -1;
+            opacity: 0.4;
+        }
+
+        @media (max-width: 768px) {
+            .about-page { padding: 90px 4% 60px; }
+            .content-block { padding: 1.4rem; }
+            .block-title { flex-direction: column; align-items: flex-start; gap: 4px; }
+            .social-links-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        /* Education timeline */
+        .edu-item {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(0,245,255,0.08);
+        }
+        .edu-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+        .edu-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--glass-border);
+            border: 2px solid var(--glass-border);
+            flex-shrink: 0;
+            margin-top: 5px;
+        }
+
+        .edu-dot--active {
+            background: var(--primary);
+            border-color: var(--primary);
+            box-shadow: 0 0 12px var(--primary);
+        }
+
+        .edu-degree {
+            font-family: var(--font-heading);
+            font-size: 0.95rem;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+
+        .edu-meta {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 0 !important;
+        }
+
+        /* Social links grid */
+        .social-links-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .social-link-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            padding: 1.2rem 0.8rem;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            text-decoration: none;
+            color: var(--text-muted);
+            transition: all 0.3s ease;
+        }
+
+        .social-link-card:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            box-shadow: 0 0 20px rgba(0,245,255,0.15);
+            transform: translateY(-3px);
+        }
+
+        .social-link-card i {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .social-link-card span {
+            font-family: var(--font-heading);
+            font-size: 0.72rem;
+            letter-spacing: 1px;
+            color: var(--text-main);
+        }
+
+        .social-link-card small {
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        .social-link-card--email:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            box-shadow: 0 0 20px rgba(255,0,255,0.15);
+        }
+
+        .social-link-card--email i { color: var(--accent); }
+    </style>
+</head>
+<body>
+
+    <!-- Scroll progress bar -->
+    <div id="scroll-progress"></div>
+
+    <!-- CRT Scanlines -->
+    <div class="scanlines"></div>
+
+    <!-- Starfield background canvas -->
+    <canvas id="bg-about"></canvas>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="/" class="nav-logo">NILAY.XSS</a>
+        <a href="/" class="nav-back"><i class="fas fa-arrow-left"></i> &nbsp;BACK TO BASE</a>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="about-page">
+
+        <!-- Header -->
+        <div class="page-header">
+            <p class="page-tag">// IDENTITY_FILE.EXE</p>
+            <h1 class="page-title">About Nilay Raj</h1>
+            <p class="page-subtitle">AI Engineer Â· Founder Â· Cybersecurity Enthusiast Â· New Delhi, India</p>
+        </div>
+
+        <!-- Intro -->
+        <div class="content-block">
+            <h2 class="block-title"><i class="fas fa-user-astronaut"></i> Who Am I</h2>
+            <p>Nilay Raj is an Indian student, AI enthusiast, software developer, entrepreneur, and the Founder of <strong style="color:var(--primary)">JEElytics</strong>, an AI-powered EdTech platform designed to transform the way students prepare for competitive examinations through artificial intelligence, personalized learning, and modern educational technology.</p>
+            <p>Based in New Delhi, India, Nilay is passionate about building innovative products at the intersection of Artificial Intelligence, Full-Stack Development, Cybersecurity, Automation, and Education. His work focuses on solving real-world problems by combining advanced technologies with intuitive user experiences.</p>
+            <p>From an early stage in his development journey, Nilay has focused on creating complete products rather than isolated prototypes. His projects emphasize scalability, usability, performance, and practical impact, reflecting his ambition to build technology that genuinely improves people's lives.</p>
+            <div class="highlight-quote">"Build with purpose. Learn without limits. Earn trust through impact."</div>
+        </div>
+
+        <!-- JEElytics -->
+        <div class="content-block">
+            <h2 class="block-title"><i class="fas fa-rocket"></i> Founder of JEElytics</h2>
+            <p>Nilay is the creator and founder of <strong style="color:var(--primary)">JEElytics</strong>, an AI-powered learning platform developed for students preparing for JEE Main, JEE Advanced, BITSAT, CUET, MHT-CET, NDA, and other competitive examinations.</p>
+            <p>JEElytics combines multiple educational resources into a single ecosystem, including:</p>
+            <ul class="feature-list">
+                <li>AI-generated personalized practice tests</li>
+                <li>Intelligent performance analytics</li>
+                <li>Detailed solutions with concept explanations</li>
+                <li>Previous Year Question (PYQ) libraries</li>
+                <li>Integrated chapter-wise video lectures</li>
+                <li>Student collaboration groups</li>
+                <li>Built-in scientific calculator, graphing calculator, and unit converter</li>
+                <li>AI-powered doubt-solving assistant with voice support</li>
+                <li>Premium subscription system with secure Razorpay integration</li>
+            </ul>
+            <p style="margin-top:1rem;">The platform has been developed with a strong focus on user experience, SEO, security, and scalability, providing students with a comprehensive learning environment.</p>
+        </div>
+
+        <!-- Apyx -->
+        <div class="content-block">
+            <h2 class="block-title"><i class="fas fa-briefcase"></i> Business Development at Apyx</h2>
+            <p>In addition to his technical work, Nilay has contributed to business strategy and client acquisition as the <strong style="color:var(--primary)">Head of Business Development at Apyx</strong>, where he has been involved in helping startups and businesses connect with technology solutions, expanding partnerships, generating leads, and supporting digital product development initiatives.</p>
+            <p>This experience has strengthened his understanding of entrepreneurship, product strategy, marketing, and business growth alongside software engineering.</p>
+        </div>
+
+        <!-- Projects -->
+        <div class="content-block">
+            <h2 class="block-title"><i class="fas fa-code-branch"></i> Projects</h2>
+            <p>Apart from JEElytics, Nilay has developed multiple technology projects across different domains.</p>
+
+            <h3 style="color:var(--accent); margin:1.2rem 0 0.5rem; font-family:var(--font-heading); font-size:0.95rem;">SafeLens AI</h3>
+            <p>An AI-powered cybersecurity platform focused on improving online safety by helping users evaluate suspicious links, messages, emails, and screenshots. SafeLens AI is designed to detect potential scams, phishing attempts, AI-generated fraud, and digital threats while providing detailed explanations and safety scores.</p>
+
+            <h3 style="color:var(--accent); margin:1.2rem 0 0.5rem; font-family:var(--font-heading); font-size:0.95rem;">Percentage Calculator Pro</h3>
+            <p>A web-based productivity tool featuring multiple percentage, GST, profit/loss, and mathematical calculators, designed with a clean and user-friendly interface to simplify everyday calculations.</p>
+
+            <h3 style="color:var(--accent); margin:1.2rem 0 0.5rem; font-family:var(--font-heading); font-size:0.95rem;">Personal Portfolio</h3>
+            <p>Nilay maintains a modern portfolio website showcasing his technical projects, skills, achievements, and development journey while continuously expanding his online presence and personal brand.</p>
+        </div>
+
+        <!-- Technical Interests -->
+        <div class="content-block">
+            <h2 class="block-title"><i class="fas fa-microchip"></i> Technical Interests</h2>
+            <p>Nilay's areas of interest include:</p>
+            <div class="skill-list">
+                <span>Artificial Intelligence</span><span>Machine Learning</span><span>Generative AI</span>
+                <span>AI Agents</span><span>Full-Stack Web Development</span><span>React</span>
+                <span>JavaScript</span><span>TypeScript</span><span>Python</span>
+                <span>Cybersecurity</span><span>Cloud Computing</span><span>SEO</span>
+                <span>UI/UX Design</span><span>Product Development</span><span>Startup Building</span>
+                <span>Developer Tools</span><span>Automation</span>
+            </div>
+            <p style="margin-top:1rem;">He enjoys exploring emerging technologies and transforming innovative ideas into practical software products.</p>
+        </div>
+
+        <!-- Hackathons -->
+        <div class="content-block">
+            <h2 class="block-title"><i class="fas fa-trophy"></i> Hackathons & Community</h2>
+            <p>Nilay actively participates in hackathons, developer communities, and technology events, where he enjoys collaborating with other developers, experimenting with new technologies, and building impactful solutions under real-world constraints.</p>
+            <p>He believes that continuous learning and active participation in the developer ecosystem are essential for personal and professional growth.</p>
+        </div>
+
+        <!-- Education -->
+        <div class="content-block">
+            <h2 class="block-title"><i class="fas fa-graduation-cap"></i> Education</h2>
+
+            <div class="edu-item">
+                <div class="edu-dot"></div>
+                <div class="edu-body">
+                    <h3 class="edu-degree">Class 10 &mdash; CBSE</h3>
+                    <p class="edu-meta">Central Board of Secondary Education &nbsp;Â·&nbsp; Completed</p>
+                </div>
+            </div>
+
+            <div class="edu-item">
+                <div class="edu-dot"></div>
+                <div class="edu-body">
+                    <h3 class="edu-degree">Class 12 &mdash; CBSE</h3>
+                    <p class="edu-meta">Central Board of Secondary Education &nbsp;Â·&nbsp; Completed</p>
+                </div>
+            </div>
+
+            <div class="edu-item">
+                <div class="edu-dot edu-dot--active"></div>
+                <div class="edu-body">
+                    <h3 class="edu-degree">Graduation &mdash; Computer Science / AI</h3>
+                    <p class="edu-meta">
+                        <strong style="color:var(--primary)">Bosscoder School of Technology (BST)</strong> &amp;
+                        <strong style="color:var(--primary)">S-VYASA University</strong>
+                        &nbsp;Â·&nbsp; Bengaluru &nbsp;Â·&nbsp; 2026 &ndash; 2030
+                    </p>
+                    <p style="color:var(--text-muted); font-size:0.9rem; margin-top:0.4rem;">Strengthening expertise in computer science, software engineering, and modern AI technologies while preparing for a career in the global technology industry.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vision -->
+        <div class="content-block">
+            <h2 class="block-title"><i class="fas fa-eye"></i> Vision</h2>
+            <p>Nilay's long-term vision is to build globally recognized AI products that solve meaningful problems in education, cybersecurity, and productivity. He aims to contribute to the advancement of Artificial Intelligence by creating scalable, user-centric software that reaches millions of people.</p>
+            <div class="highlight-quote">Technology should not only be innovative but also accessible, practical, and capable of creating a measurable positive impact on society.</div>
+        </div>
+
+        <!-- Beyond Coding -->
+        <div class="content-block">
+            <h2 class="block-title"><i class="fas fa-infinity"></i> Beyond Coding</h2>
+            <p>Outside software development, Nilay enjoys exploring advancements in Artificial Intelligence, following the startup ecosystem, learning new technologies, contributing to open-source projects, writing technical content, and continuously improving his engineering and entrepreneurial skills.</p>
+            <p>He believes that the future belongs to builders who combine technical excellence with creativity, curiosity, and a commitment to solving real-world challenges.</p>
+        </div>
+
+        <!-- Social / Connect Footer -->
+        <div class="content-block connect-block">
+            <h2 class="block-title"><i class="fas fa-satellite-dish"></i> Connect With Me</h2>
+            <p style="color:var(--text-muted); margin-bottom:1.5rem;">Find me across the internet â€” let's build something together.</p>
+            <div class="social-links-grid">
+                <a href="https://www.linkedin.com/in/not-nilay-rv/" target="_blank" class="social-link-card">
+                    <i class="fab fa-linkedin"></i>
+                    <span>LinkedIn</span>
+                    <small>not-nilay-rv</small>
+                </a>
+                <a href="https://github.com/NilayOverp94" target="_blank" class="social-link-card">
+                    <i class="fab fa-github"></i>
+                    <span>GitHub</span>
+                    <small>NilayOverp94</small>
+                </a>
+                <a href="https://x.com/NilayRa0p" target="_blank" class="social-link-card">
+                    <i class="fab fa-twitter"></i>
+                    <span>X (Twitter)</span>
+                    <small>@NilayRa0p</small>
+                </a>
+                <a href="https://instagram.com/not_nilay_rv" target="_blank" class="social-link-card">
+                    <i class="fab fa-instagram"></i>
+                    <span>Instagram</span>
+                    <small>not_nilay_rv</small>
+                </a>
+                <a href="https://medium.com/@nilay_raj" target="_blank" class="social-link-card">
+                    <i class="fab fa-medium"></i>
+                    <span>Medium</span>
+                    <small>@nilay_raj</small>
+                </a>
+                <a href="https://g.dev/nilayraj" target="_blank" class="social-link-card">
+                    <i class="fab fa-google"></i>
+                    <span>Google Dev</span>
+                    <small>g.dev/nilayraj</small>
+                </a>
+                <a href="mailto:nilayraj713@gmail.com" class="social-link-card social-link-card--email">
+                    <i class="fas fa-envelope"></i>
+                    <span>Email Me</span>
+                    <small>nilayraj713@gmail.com</small>
+                </a>
+            </div>
+        </div>
+
+        <!-- Page Footer -->
+        <div class="page-footer">
+            <p>â† <a href="/">Back to nilayraj.netlify.app</a> &nbsp;|&nbsp; Â© 2025 Nilay Raj. All rights reserved.</p>
+        </div>
+
+    </main>
+
+    <script>
+        // --- SCROLL PROGRESS BAR ---
+        const bar = document.getElementById('scroll-progress');
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            bar.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
+        });
+
+        // --- MINIMAL STARFIELD BACKGROUND ---
+        const canvas = document.getElementById('bg-about');
+        const ctx = canvas.getContext('2d');
+        let stars = [];
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        function initStars() {
+            stars = Array.from({ length: 180 }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: Math.random() * 1.2 + 0.3,
+                a: Math.random(),
+                da: (Math.random() - 0.5) * 0.005
+            }));
+        }
+        initStars();
+
+        function drawStars() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            stars.forEach(s => {
+                s.a = Math.max(0.05, Math.min(1, s.a + s.da));
+                if (s.a <= 0.05 || s.a >= 1) s.da *= -1;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(0, 245, 255, ${s.a * 0.6})`;
+                ctx.fill();
+            });
+            requestAnimationFrame(drawStars);
+        }
+        drawStars();
+
+        // Security: noopener on all external links
+        document.querySelectorAll('a[target="_blank"]').forEach(l => l.setAttribute('rel', 'noopener noreferrer'));
+    </script>
+</body>
+</html>
+
