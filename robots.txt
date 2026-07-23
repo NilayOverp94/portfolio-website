@@ -1,4 +1,10 @@
 User-agent: *
 Allow: /
+Disallow: /desktop.ini
 
+# Sitemaps
 Sitemap: https://nilayraj.netlify.app/sitemap.xml
+Sitemap: https://nilayraj.netlify.app/image-sitemap.xml
+
+# Crawl-delay (optional, helps with server load)
+Crawl-delay: 10
