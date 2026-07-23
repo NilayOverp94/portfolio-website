@@ -1229,28 +1229,53 @@ footer {
     .glitch { font-size: 2.2rem; }
     .section { padding: 80px 5%; }
 
-    /* Boot overlay: prevent it from overflowing phone screen */
+    /* Boot overlay: prevent it from overflowing or wrapping weirdly on phone screens */
     .boot-content {
-        padding: 28px 18px;
-        width: 88vw;
-        max-width: 88vw;
+        padding: 24px 14px;
+        width: 92vw;
+        max-width: 480px;
         box-sizing: border-box;
     }
 
     .boot-title {
-        font-size: clamp(1.1rem, 7vw, 2rem);
+        font-size: clamp(0.95rem, 5.2vw, 1.8rem);
         letter-spacing: 2px;
-        word-break: break-all;
+        white-space: nowrap;
+        word-break: normal;
     }
 
     .boot-sub {
-        font-size: 0.65rem;
+        font-size: clamp(0.55rem, 3vw, 0.75rem);
         letter-spacing: 3px;
+        white-space: nowrap;
     }
 
     .boot-initializing {
-        font-size: 0.6rem;
+        font-size: clamp(0.55rem, 2.8vw, 0.7rem);
         letter-spacing: 2px;
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 420px) {
+    .boot-content {
+        padding: 20px 10px;
+        width: 95vw;
+    }
+
+    .boot-title {
+        font-size: clamp(0.8rem, 4.6vw, 1.2rem);
+        letter-spacing: 1px;
+    }
+
+    .boot-sub {
+        font-size: 0.55rem;
+        letter-spacing: 2px;
+    }
+
+    .boot-initializing {
+        font-size: 0.52rem;
+        letter-spacing: 1.5px;
     }
 }
 
