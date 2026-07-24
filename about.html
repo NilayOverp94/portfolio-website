@@ -189,6 +189,34 @@
             box-shadow: 0 0 15px rgba(0,245,255,0.3);
         }
 
+        /* Resume Download Button */
+        .btn-resume-download {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            white-space: nowrap;
+            max-width: 100%;
+            box-sizing: border-box;
+            font-family: var(--font-heading);
+            font-size: clamp(0.72rem, 3.2vw, 0.85rem);
+            letter-spacing: 1.5px;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            padding: 10px 22px;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px rgba(0, 245, 255, 0.15);
+        }
+
+        .btn-resume-download:hover {
+            background: rgba(0, 245, 255, 0.12);
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(0, 245, 255, 0.4);
+            transform: translateY(-2px);
+        }
+
         /* Page wrapper */
         .about-page {
             max-width: 860px;
@@ -297,7 +325,7 @@
         }
 
         .feature-list li::before {
-            content: 'â€º';
+            content: '"º';
             position: absolute;
             left: 0;
             color: var(--primary);
@@ -337,13 +365,6 @@
             width:100%; height:100%;
             z-index: -1;
             opacity: 0.4;
-        }
-
-        @media (max-width: 768px) {
-            .about-page { padding: 90px 4% 60px; }
-            .content-block { padding: 1.4rem; }
-            .block-title { flex-direction: column; align-items: flex-start; gap: 4px; }
-            .social-links-grid { grid-template-columns: 1fr 1fr; }
         }
 
         /* Education timeline */
@@ -390,12 +411,16 @@
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 12px;
+            width: 100%;
+            max-width: 100%;
+            box-sizing: border-box;
         }
 
         .social-link-card {
             display: flex;
             flex-direction: column;
             align-items: center;
+            justify-content: center;
             gap: 6px;
             padding: 1.2rem 0.8rem;
             background: var(--glass);
@@ -404,6 +429,9 @@
             text-decoration: none;
             color: var(--text-muted);
             transition: all 0.3s ease;
+            width: 100%;
+            box-sizing: border-box;
+            overflow: hidden;
         }
 
         .social-link-card:hover {
@@ -423,12 +451,16 @@
             font-size: 0.72rem;
             letter-spacing: 1px;
             color: var(--text-main);
+            text-align: center;
         }
 
         .social-link-card small {
             font-size: 0.68rem;
             color: var(--text-muted);
             text-align: center;
+            word-break: break-all;
+            overflow-wrap: anywhere;
+            max-width: 100%;
         }
 
         .social-link-card--email:hover {
@@ -438,6 +470,59 @@
         }
 
         .social-link-card--email i { color: var(--accent); }
+
+        /* Mobile Responsiveness & Overflow Prevention */
+        @media (max-width: 768px) {
+            html, body {
+                overflow-x: hidden !important;
+                width: 100vw !important;
+                max-width: 100vw !important;
+            }
+            .about-page { 
+                padding: 85px 4% 50px !important; 
+                width: 100% !important;
+                max-width: 100vw !important;
+                box-sizing: border-box !important;
+                overflow-x: hidden !important;
+            }
+            .content-block { 
+                padding: 1.2rem 1rem !important; 
+                max-width: 100% !important;
+                box-sizing: border-box !important;
+                overflow: hidden !important;
+            }
+            .block-title { 
+                font-size: 1.15rem !important;
+                flex-wrap: wrap !important; 
+                gap: 6px !important; 
+            }
+            .social-links-grid { 
+                grid-template-columns: repeat(2, 1fr) !important; 
+                gap: 10px !important;
+                width: 100% !important;
+                box-sizing: border-box !important;
+            }
+            .social-link-card {
+                padding: 0.9rem 0.4rem !important;
+                width: 100% !important;
+                box-sizing: border-box !important;
+            }
+            .social-link-card small {
+                font-size: 0.62rem !important;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .about-page { padding: 80px 10px 40px !important; }
+            .content-block { padding: 1rem 0.75rem !important; }
+            .social-links-grid { 
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 8px !important;
+            }
+            .social-link-card span {
+                font-size: 0.65rem !important;
+            }
+        }
     </style>
 </head>
 <body>
@@ -464,7 +549,7 @@
         <div class="page-header">
             <p class="page-tag">// IDENTITY_FILE.EXE</p>
             <h1 class="page-title">About Nilay Raj</h1>
-            <p class="page-subtitle">AI Engineer Â· Founder Â· Cybersecurity Enthusiast Â· New Delhi, India</p>
+            <p class="page-subtitle">AI Engineer · Founder · Cybersecurity Enthusiast · New Delhi, India</p>
         </div>
 
         <!-- Intro -->
@@ -475,7 +560,7 @@
             <p>From an early stage in his development journey, Nilay has focused on creating complete products rather than isolated prototypes. His projects emphasize scalability, usability, performance, and practical impact, reflecting his ambition to build technology that genuinely improves people's lives.</p>
             <div class="highlight-quote">"Build with purpose. Learn without limits. Earn trust through impact."</div>
             <div style="margin-top: 1.5rem;">
-                <a href="Nilay_Raj_Resume.pdf" target="_blank" download class="nav-back" style="color: var(--primary); border-color: var(--primary); font-size: 0.85rem; padding: 10px 22px; text-decoration: none;"><i class="fas fa-file-pdf"></i> &nbsp;DOWNLOAD RESUME (PDF)</a>
+                <a href="Nilay_Raj_Resume.pdf" target="_blank" download class="btn-resume-download"><i class="fas fa-file-pdf"></i> DOWNLOAD RESUME (PDF)</a>
             </div>
         </div>
 
@@ -550,7 +635,7 @@
                 <div class="edu-dot"></div>
                 <div class="edu-body">
                     <h3 class="edu-degree">Class 10 &mdash; CBSE</h3>
-                    <p class="edu-meta">Central Board of Secondary Education &nbsp;Â·&nbsp; Completed</p>
+                    <p class="edu-meta">Central Board of Secondary Education &nbsp;·&nbsp; Completed</p>
                 </div>
             </div>
 
@@ -558,7 +643,7 @@
                 <div class="edu-dot"></div>
                 <div class="edu-body">
                     <h3 class="edu-degree">Class 12 &mdash; CBSE</h3>
-                    <p class="edu-meta">Central Board of Secondary Education &nbsp;Â·&nbsp; Completed</p>
+                    <p class="edu-meta">Central Board of Secondary Education &nbsp;·&nbsp; Completed</p>
                 </div>
             </div>
 
@@ -569,7 +654,7 @@
                     <p class="edu-meta">
                         <strong style="color:var(--primary)">Bosscoder School of Technology (BST)</strong> &amp;
                         <strong style="color:var(--primary)">S-VYASA University</strong>
-                        &nbsp;Â·&nbsp; Bengaluru &nbsp;Â·&nbsp; 2026 &ndash; 2030
+                        &nbsp;·&nbsp; Bengaluru &nbsp;·&nbsp; 2026 &ndash; 2030
                     </p>
                     <p style="color:var(--text-muted); font-size:0.9rem; margin-top:0.4rem;">Strengthening expertise in computer science, software engineering, and modern AI technologies while preparing for a career in the global technology industry.</p>
                 </div>
@@ -593,7 +678,7 @@
         <!-- Social / Connect Footer -->
         <div class="content-block connect-block">
             <h2 class="block-title"><i class="fas fa-satellite-dish"></i> Connect With Me</h2>
-            <p style="color:var(--text-muted); margin-bottom:1.5rem;">Find me across the internet â€” let's build something together.</p>
+            <p style="color:var(--text-muted); margin-bottom:1.5rem;">Find me across the internet — let's build something together.</p>
             <div class="social-links-grid">
                 <a href="https://www.linkedin.com/in/not-nilay-rv/" target="_blank" class="social-link-card">
                     <i class="fab fa-linkedin"></i>
@@ -645,7 +730,7 @@
 
         <!-- Page Footer -->
         <div class="page-footer">
-            <p>â† <a href="/">Back to nilayraj.netlify.app</a> &nbsp;|&nbsp; Â© 2025 Nilay Raj. All rights reserved.</p>
+            <p>← <a href="/">Back to nilayraj.netlify.app</a> &nbsp;|&nbsp; © 2025 Nilay Raj. All rights reserved.</p>
         </div>
 
     </main>
@@ -701,4 +786,4 @@
     </script>
 </body>
 </html>
-
+
