@@ -192,35 +192,40 @@ h4,
 }
 
 .section-title {
-    font-size: clamp(1.4rem, 4vw, 2.5rem);
-    margin-bottom: 3rem;
+    font-size: clamp(1.1rem, 4vw, 2.5rem);
+    margin-bottom: 2.5rem;
     color: var(--primary);
     text-shadow: 0 0 10px var(--primary);
     display: flex;
-    align-items: flex-start;
-    flex-wrap: wrap;
-    gap: 4px 10px;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    max-width: 100%;
 }
 
 .section-title span {
     color: var(--accent);
+    flex-shrink: 0;
 }
 
 .glass-panel {
-    background: var(--surface);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: rgba(10, 15, 30, 0.85);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
     border: 1px solid var(--glass-border);
     border-radius: 16px;
     padding: 2rem;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    will-change: transform;
 }
 
 .glass-panel:hover {
     border-color: var(--primary);
-    box-shadow: 0 0 20px var(--glass);
-    transform: translateY(-5px);
+    box-shadow: 0 0 15px rgba(0, 245, 255, 0.2);
+    transform: translateY(-3px);
 }
 
 .btn {
@@ -1371,8 +1376,19 @@ a, button, input, .project-card, .event-card, .cert-card, .close-modal {
         grid-template-columns: 1fr;
     }
     
-    /* Adjust typography for mobile */
+    /* Adjust typography for mobile — ensure // and Title stay on 1 single line without truncation */
     .section-title {
-        font-size: 2rem;
+        font-size: clamp(0.95rem, 5vw, 1.45rem) !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        white-space: nowrap !important;
+        align-items: center !important;
+    }
+}
+
+@media (max-width: 400px) {
+    .section-title {
+        font-size: clamp(0.8rem, 4.4vw, 1.15rem) !important;
+        letter-spacing: 0px !important;
     }
 }

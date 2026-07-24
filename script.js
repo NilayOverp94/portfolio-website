@@ -1,315 +1,232 @@
-﻿// --- MOBILE NAVIGATION ---
-const hamburger = document.querySelector('.hamburger');
-const navLinks = document.querySelector('.nav-links');
-
-hamburger.addEventListener('click', () => {
-    navLinks.classList.toggle('active');
-    hamburger.innerHTML = navLinks.classList.contains('active') ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
-});
-
-// Close mobile menu and handle smooth scroll on link click
-document.querySelectorAll('.nav-links li a, .hero-buttons a').forEach(link => {
-    link.addEventListener('click', (e) => {
-        e.preventDefault();
-
-        // Close mobile menu
-        navLinks.classList.remove('active');
-        if (hamburger) hamburger.innerHTML = '<i class="fas fa-bars"></i>';
-
-        // Manual Locomotive Scroll to target
-        const targetId = link.getAttribute('href');
-        if (targetId && targetId.startsWith('#')) {
-            const targetElement = document.querySelector(targetId);
-            if (targetElement && typeof locoScroll !== 'undefined') {
-                locoScroll.scrollTo(targetElement);
-            }
-        }
-    });
-});
-
-
-
-// --- TYPED.JS ---
-const typed = new Typed('#typed-text', {
-    strings: ['Builder.', 'Thinker.', '18 & Already Shipping.', 'Tech Enthusiast.', 'AI Developer.', 'Cybersecurity Learner.'],
-    typeSpeed: 50,
-    backSpeed: 30,
-    backDelay: 2000,
-    loop: true,
-    cursorChar: '_'
-});
-
-// --- THREE.JS BACKGROUND ---
-const canvas = document.getElementById('bg-canvas');
-const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
-
-renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.setPixelRatio(window.devicePixelRatio);
-
-// Particles
-const particlesGeometry = new THREE.BufferGeometry();
-const particlesCount = 1200;
-const posArray = new Float32Array(particlesCount * 3);
-
-for (let i = 0; i < particlesCount * 3; i++) {
-    // Spread particles over a large area
-    posArray[i] = (Math.random() - 0.5) * 20;
-}
-
-particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
-
-const material = new THREE.PointsMaterial({
-    size: 0.02,
-    color: 0x00f5ff,
-    transparent: true,
-    opacity: 0.8,
-    blending: THREE.AdditiveBlending
-});
-
-const particlesMesh = new THREE.Points(particlesGeometry, material);
-scene.add(particlesMesh);
-
-// Neural Web (PC Only)
-const linesMaterial = new THREE.LineBasicMaterial({ color: 0x00f5ff, transparent: true, opacity: 0.15 });
-const linesGeometry = new THREE.BufferGeometry();
-let linesMesh;
-
-// 3D Hologram (PC Only)
-let hologramMesh;
-
-if (window.innerWidth > 768) {
-    // Init Neural Web
-    linesMesh = new THREE.LineSegments(linesGeometry, linesMaterial);
-    scene.add(linesMesh);
-
-    // Init Hologram (Icosahedron Wireframe)
-    const geo = new THREE.IcosahedronGeometry(1.8, 1);
-    const mat = new THREE.MeshBasicMaterial({ color: 0xff00ff, wireframe: true, transparent: true, opacity: 0.4 });
-    hologramMesh = new THREE.Mesh(geo, mat);
-    hologramMesh.position.set(2.5, 0, 0); // Position to the right
-    scene.add(hologramMesh);
-}
-
-camera.position.z = 5;
-
-// Mouse Interaction
-let mouseX = 0;
-let mouseY = 0;
-let targetX = 0;
-let targetY = 0;
-
-document.addEventListener('mousemove', (event) => {
-    mouseX = (event.clientX / window.innerWidth) * 2 - 1;
-    mouseY = -(event.clientY / window.innerHeight) * 2 + 1;
-});
-
-// Animation Loop
-const clock = new THREE.Clock();
-
-let isCanvasVisible = true;
-const heroSection = document.getElementById('home');
-if (heroSection) {
-    const observer = new IntersectionObserver((entries) => {
-        isCanvasVisible = entries[0].isIntersecting;
-    }, { threshold: 0 });
-    observer.observe(heroSection);
-}
-
-function animate() {
-    requestAnimationFrame(animate);
-    if (!isCanvasVisible) return;
-
-    const elapsedTime = clock.getElapsedTime();
-
-    // Rotate particles slowly
-    particlesMesh.rotation.y = elapsedTime * 0.05;
-    particlesMesh.rotation.x = elapsedTime * 0.02;
-
-    // Smooth mouse follow
-    targetX = mouseX * 0.5;
-    targetY = mouseY * 0.5;
-
-    particlesMesh.rotation.y += 0.05 * (targetX - particlesMesh.rotation.y);
-    particlesMesh.rotation.x += 0.05 * (targetY - particlesMesh.rotation.x);
-
-    // Update Neural Web (PC Only)
-    if (window.innerWidth > 768 && linesMesh) {
-        const positions = particlesGeometry.attributes.position.array;
-        const linePositions = [];
-        // Only check first 250 particles for performance
-        for (let i = 0; i < 250; i++) {
-            for (let j = i + 1; j < 250; j++) {
-                const dx = positions[i * 3] - positions[j * 3];
-                const dy = positions[i * 3 + 1] - positions[j * 3 + 1];
-                const dz = positions[i * 3 + 2] - positions[j * 3 + 2];
-                const distSq = dx * dx + dy * dy + dz * dz;
-                if (distSq < 2.5) { // Connection distance
-                    linePositions.push(
-                        positions[i * 3], positions[i * 3 + 1], positions[i * 3 + 2],
-                        positions[j * 3], positions[j * 3 + 1], positions[j * 3 + 2]
-                    );
-                }
-            }
-        }
-        linesMesh.geometry.setAttribute('position', new THREE.Float32BufferAttribute(linePositions, 3));
-        linesMesh.rotation.copy(particlesMesh.rotation);
-    }
-
-    // Update Hologram (PC Only)
-    if (hologramMesh) {
-        hologramMesh.rotation.y = elapsedTime * 0.2;
-        hologramMesh.rotation.x = elapsedTime * 0.1;
-
-        // Reactive to mouse
-        hologramMesh.rotation.x += 0.5 * targetY;
-        hologramMesh.rotation.y += 0.5 * targetX;
-
-        // Gentle float
-        hologramMesh.position.y = Math.sin(elapsedTime) * 0.2;
-    }
-
-    renderer.render(scene, camera);
-}
-animate();
-
-// Resize handler
-window.addEventListener('resize', () => {
-    camera.aspect = window.innerWidth / window.innerHeight;
-    camera.updateProjectionMatrix();
-    renderer.setSize(window.innerWidth, window.innerHeight);
-});
-
-// --- LOCOMOTIVE SCROLL & GSAP ---
-gsap.registerPlugin(ScrollTrigger);
-
-const locoScroll = new LocomotiveScroll({
-    el: document.querySelector('[data-scroll-container]'),
-    smooth: true,
-    multiplier: 1.5,
-    smartphone: { smooth: true },
-    tablet: { smooth: true }
-});
-
-const scrollProgressBar = document.getElementById('scroll-progress');
-locoScroll.on("scroll", (args) => {
-    ScrollTrigger.update();
-    if (scrollProgressBar && args.limit.y > 0) {
-        const progress = (args.scroll.y / args.limit.y) * 100;
-        scrollProgressBar.style.width = `${progress}%`;
-    }
-});
-
-ScrollTrigger.scrollerProxy("[data-scroll-container]", {
-    scrollTop(value) {
-        return arguments.length ? locoScroll.scrollTo(value, 0, 0) : locoScroll.scroll.instance.scroll.y;
-    },
-    getBoundingClientRect() {
-        return { top: 0, left: 0, width: window.innerWidth, height: window.innerHeight };
-    },
-    pinType: document.querySelector("[data-scroll-container]").style.transform ? "transform" : "fixed"
-});
-
-// Refresh on update
-ScrollTrigger.addEventListener("refresh", () => locoScroll.update());
-ScrollTrigger.refresh();
-
-// GSAP Animations
-// --- HACKER TEXT SCRAMBLE EFFECT ---
-const scrambleChars = '!<>-_\\/[]{}—=+*^?#_01';
-document.querySelectorAll('.section-title').forEach(title => {
-    title.childNodes.forEach(node => {
-        if (node.nodeType === Node.TEXT_NODE && node.textContent.trim().length > 0) {
-            const originalText = node.textContent.trim();
-            const span = document.createElement('span');
-            span.classList.add('scramble-text');
-            span.setAttribute('data-text', originalText);
-            span.textContent = originalText;
-            title.replaceChild(span, node);
-        }
-    });
-
-    const scrambleElement = title.querySelector('.scramble-text');
-    if (scrambleElement) {
-        gsap.to(title, {
-            scrollTrigger: {
-                trigger: title,
-                scroller: "[data-scroll-container]",
-                start: "top 85%",
-                onEnter: () => doScramble(scrambleElement)
-            }
-        });
-    }
-});
-
-function doScramble(el) {
-    const originalText = el.getAttribute('data-text');
-    let iterations = 0;
-    const interval = setInterval(() => {
-        el.innerText = originalText.split('').map((char, index) => {
-            if (index < iterations) return originalText[index];
-            return scrambleChars[Math.floor(Math.random() * scrambleChars.length)];
-        }).join('');
-
-        if (iterations >= originalText.length) clearInterval(interval);
-        iterations += 1 / 3; // Speed of scramble
-    }, 30);
-}
-
-const glassPanels = document.querySelectorAll('.glass-panel');
-glassPanels.forEach(panel => {
-    gsap.from(panel, {
-        scrollTrigger: {
-            trigger: panel,
-            scroller: "[data-scroll-container]",
-            start: "top 90%",
-            toggleActions: "play none none reverse"
-        },
-        y: 50,
-        opacity: 0,
-        duration: 0.8,
-        ease: "power3.out"
-    });
-});
-
-// Animated Counters
-const counters = document.querySelectorAll('.counter');
-counters.forEach(counter => {
-    gsap.to(counter, {
-        scrollTrigger: {
-            trigger: counter,
-            scroller: "[data-scroll-container]",
-            start: "top 85%"
-        },
-        innerHTML: counter.getAttribute('data-target'),
-        duration: 2,
-        snap: { innerHTML: 1 },
-        ease: "power1.out"
-    });
-});
-
-// Read More / Read Less logic for Events
-document.querySelectorAll('.read-more-btn').forEach(btn => {
-    btn.addEventListener('click', (e) => {
-        const desc = e.target.previousElementSibling;
-        const eventImages = e.target.closest('.event-card').querySelector('.event-images');
-
-        desc.classList.toggle('collapsed');
-        if (eventImages) {
-            eventImages.classList.toggle('show-all');
-        }
-
-        e.target.textContent = desc.classList.contains('collapsed') ? 'Read Full Story' : 'Show Less';
-        // Update locomotive scroll after layout change
-        setTimeout(() => locoScroll.update(), 300);
-    });
-});
-
-
-// --- PROJECT MODALS DATA ---
-const projectData = {
-    jeelytics: {
+// --- MOBILE NAVIGATION & SMOOTH SCROLL ---
+document.addEventListener('DOMContentLoaded', () => {
+    const hamburger = document.querySelector('.hamburger');
+    const navLinks = document.querySelector('.nav-links');
+
+    if (hamburger && navLinks) {
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            hamburger.innerHTML = navLinks.classList.contains('active') ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+        });
+    }
+
+    document.querySelectorAll('.nav-links li a, .hero-buttons a').forEach(link => {
+        link.addEventListener('click', (e) => {
+            const href = link.getAttribute('href');
+            if (href && href.startsWith('#')) {
+                e.preventDefault();
+                if (navLinks) navLinks.classList.remove('active');
+                if (hamburger) hamburger.innerHTML = '<i class="fas fa-bars"></i>';
+
+                const targetElement = document.querySelector(href);
+                if (targetElement) {
+                    if (typeof locoScroll !== 'undefined' && locoScroll) {
+                        locoScroll.scrollTo(targetElement);
+                    } else {
+                        targetElement.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            }
+        });
+    });
+
+    // --- TYPED.JS (FIXED STUTTER: Uses contentType text & 'and' to prevent HTML entity buffer delays) ---
+    if (document.getElementById('typed-text') && typeof Typed !== 'undefined') {
+        new Typed('#typed-text', {
+            strings: [
+                'Builder.',
+                'Thinker.',
+                '18 and Already Shipping.',
+                'Tech Enthusiast.',
+                'AI Developer.',
+                'Cybersecurity Learner.'
+            ],
+            typeSpeed: 45,
+            backSpeed: 25,
+            backDelay: 1800,
+            loop: true,
+            contentType: 'text',
+            cursorChar: '_'
+        });
+    }
+});
+
+// --- THREE.JS BACKGROUND (OPTIMIZED 60FPS) ---
+const canvas = document.getElementById('bg-canvas');
+if (canvas && typeof THREE !== 'undefined') {
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+    const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: false, powerPreference: "high-performance" });
+
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.2));
+
+    const particlesGeometry = new THREE.BufferGeometry();
+    const particlesCount = 350;
+    const posArray = new Float32Array(particlesCount * 3);
+
+    for (let i = 0; i < particlesCount * 3; i++) {
+        posArray[i] = (Math.random() - 0.5) * 20;
+    }
+
+    particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+
+    const material = new THREE.PointsMaterial({
+        size: 0.02,
+        color: 0x00f5ff,
+        transparent: true,
+        opacity: 0.75,
+        blending: THREE.AdditiveBlending
+    });
+
+    const particlesMesh = new THREE.Points(particlesGeometry, material);
+    scene.add(particlesMesh);
+
+    const linesMaterial = new THREE.LineBasicMaterial({ color: 0x00f5ff, transparent: true, opacity: 0.12 });
+    const linesGeometry = new THREE.BufferGeometry();
+    let linesMesh;
+    let hologramMesh;
+
+    if (window.innerWidth > 768) {
+        linesMesh = new THREE.LineSegments(linesGeometry, linesMaterial);
+        scene.add(linesMesh);
+
+        const geo = new THREE.IcosahedronGeometry(1.6, 1);
+        const mat = new THREE.MeshBasicMaterial({ color: 0xff00ff, wireframe: true, transparent: true, opacity: 0.35 });
+        hologramMesh = new THREE.Mesh(geo, mat);
+        hologramMesh.position.set(2.4, 0, 0);
+        scene.add(hologramMesh);
+    }
+
+    camera.position.z = 5;
+
+    let mouseX = 0;
+    let mouseY = 0;
+    let targetX = 0;
+    let targetY = 0;
+
+    let lastMouseMove = 0;
+    document.addEventListener('mousemove', (event) => {
+        const now = performance.now();
+        if (now - lastMouseMove > 20) {
+            mouseX = (event.clientX / window.innerWidth) * 2 - 1;
+            mouseY = -(event.clientY / window.innerHeight) * 2 + 1;
+            lastMouseMove = now;
+        }
+    }, { passive: true });
+
+    const clock = new THREE.Clock();
+    let isCanvasVisible = true;
+
+    const heroSection = document.getElementById('home');
+    if (heroSection) {
+        const observer = new IntersectionObserver((entries) => {
+            isCanvasVisible = entries[0].isIntersecting;
+        }, { threshold: 0 });
+        observer.observe(heroSection);
+    }
+
+    document.addEventListener("visibilitychange", () => {
+        isCanvasVisible = !document.hidden;
+    });
+
+    function animate() {
+        requestAnimationFrame(animate);
+        if (!isCanvasVisible) return;
+
+        const elapsedTime = clock.getElapsedTime();
+
+        particlesMesh.rotation.y = elapsedTime * 0.04;
+        particlesMesh.rotation.x = elapsedTime * 0.015;
+
+        targetX = mouseX * 0.4;
+        targetY = mouseY * 0.4;
+
+        particlesMesh.rotation.y += 0.03 * (targetX - particlesMesh.rotation.y);
+        particlesMesh.rotation.x += 0.03 * (targetY - particlesMesh.rotation.x);
+
+        if (window.innerWidth > 768 && linesMesh) {
+            const positions = particlesGeometry.attributes.position.array;
+            const linePositions = [];
+            for (let i = 0; i < 40; i++) {
+                for (let j = i + 1; j < 40; j++) {
+                    const dx = positions[i * 3] - positions[j * 3];
+                    const dy = positions[i * 3 + 1] - positions[j * 3 + 1];
+                    const dz = positions[i * 3 + 2] - positions[j * 3 + 2];
+                    if (dx * dx + dy * dy + dz * dz < 3.0) {
+                        linePositions.push(
+                            positions[i * 3], positions[i * 3 + 1], positions[i * 3 + 2],
+                            positions[j * 3], positions[j * 3 + 1], positions[j * 3 + 2]
+                        );
+                    }
+                }
+            }
+            linesMesh.geometry.setAttribute('position', new THREE.Float32BufferAttribute(linePositions, 3));
+            linesMesh.rotation.copy(particlesMesh.rotation);
+        }
+
+        if (hologramMesh) {
+            hologramMesh.rotation.y = elapsedTime * 0.15;
+            hologramMesh.rotation.x = elapsedTime * 0.08;
+            hologramMesh.rotation.x += 0.3 * targetY;
+            hologramMesh.rotation.y += 0.3 * targetX;
+            hologramMesh.position.y = Math.sin(elapsedTime * 0.8) * 0.15;
+        }
+
+        renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+    }, { passive: true });
+}
+
+// --- LOCOMOTIVE SCROLL & GSAP ---
+let locoScroll = null;
+if (typeof LocomotiveScroll !== 'undefined') {
+    locoScroll = new LocomotiveScroll({
+        el: document.querySelector('[data-scroll-container]'),
+        smooth: true,
+        multiplier: 1.0,
+        smartphone: { smooth: false },
+        tablet: { smooth: false }
+    });
+}
+
+if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+    gsap.registerPlugin(ScrollTrigger);
+
+    const scrollProgressBar = document.getElementById('scroll-progress');
+    if (locoScroll) {
+        locoScroll.on("scroll", (args) => {
+            ScrollTrigger.update();
+            if (scrollProgressBar && args.limit.y > 0) {
+                const progress = (args.scroll.y / args.limit.y) * 100;
+                scrollProgressBar.style.width = `${progress}%`;
+            }
+        });
+
+        ScrollTrigger.scrollerProxy("[data-scroll-container]", {
+            scrollTop(value) {
+                return arguments.length ? locoScroll.scrollTo(value, 0, 0) : locoScroll.scroll.instance.scroll.y;
+            },
+            getBoundingClientRect() {
+                return { top: 0, left: 0, width: window.innerWidth, height: window.innerHeight };
+            },
+            pinType: document.querySelector("[data-scroll-container]").style.transform ? "transform" : "fixed"
+        });
+
+        ScrollTrigger.addEventListener("refresh", () => locoScroll.update());
+        ScrollTrigger.refresh();
+    }
+}
+
+// --- PROJECT MODALS DATA ---
+const projectData = {
+    jeelytics: {
         title: 'JEElytics',
         description: `<h3>About JEElytics</h3>
 <p>JEElytics is a complete AI-powered EdTech platform designed specifically for students preparing for competitive examinations such as JEE Main, JEE Advanced, BITSAT, CUET, MHT-CET, and NDA.</p>
