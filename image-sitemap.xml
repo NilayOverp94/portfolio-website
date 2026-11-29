@@ -7,12 +7,17 @@
     <image:image>
       <image:loc>https://nilayraj.netlify.app/nilay-raj-founder-jeelytics.webp</image:loc>
       <image:title>Nilay Raj, Founder of JEElytics</image:title>
-      <image:caption>Nilay Raj, an 18-year-old AI Engineer, cybersecurity enthusiast, and Founder of the AI-powered EdTech platform JEElytics, based in New Delhi.</image:caption>
+      <image:caption>Nilay Raj, a 19-year-old AI Engineer, Computer Vision Builder, cybersecurity enthusiast, and Founder of the AI-powered EdTech platform JEElytics, based in New Delhi.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://nilayraj.netlify.app/nilay-raj-jeelytics-ai-edtech-platform-1.webp</image:loc>
       <image:title>JEElytics AI EdTech Platform Dashboard</image:title>
       <image:caption>The dashboard interface of JEElytics, an AI-powered educational technology platform for competitive exam preparation.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://nilayraj.netlify.app/nilay-raj-sign-to-voice-ai-1.webp</image:loc>
+      <image:title>Sign-to-Voice AI (SignPulse AI) Real-Time ASL Interpreter</image:title>
+      <image:caption>Real-time American Sign Language gesture-to-text and multi-accent voice synthesizer built by Nilay Raj with MediaPipe Hands and WebAssembly.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://nilayraj.netlify.app/nilay-raj-safelens-ai-cybersecurity-1.webp</image:loc>
@@ -23,6 +28,21 @@
       <image:loc>https://nilayraj.netlify.app/nilay-raj-samsung-s25-clone-project.webp</image:loc>
       <image:title>Samsung S25 Promotional Clone</image:title>
       <image:caption>A cinematic, high-end promotional web experience designed and developed for the Samsung S25 Edge.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://nilayraj.netlify.app/nilay-raj-yugantar-scaler-hackathon-1.webp</image:loc>
+      <image:title>Yugaantar Hackathon Player 001 Passes — Scaler School of Technology</image:title>
+      <image:caption>Participant passes at Yugaantar 2026 hosted by Scaler School of Technology in Bengaluru.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://nilayraj.netlify.app/nilay-raj-yugantar-scaler-hackathon-2.webp</image:loc>
+      <image:title>Nilay Raj at Yugaantar — Scaler School of Technology 2026</image:title>
+      <image:caption>Nilay Raj and teammates at the Yugaantar Welcome to the Gameverse hackathon entrance at Scaler School of Technology, Bengaluru.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://nilayraj.netlify.app/nilay-raj-hacktoberfest-devforge-hackathon.webp</image:loc>
+      <image:title>Hacktoberfest Devforge 2026 Bengaluru Participant Badges</image:title>
+      <image:caption>Participant badges for Nilay, Somya Moonat, and Princy Suman at Hacktoberfest Devforge Halloween Hack (Oct 30-31, 2026) in Bengaluru.</image:caption>
     </image:image>
   </url>
 

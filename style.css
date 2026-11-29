@@ -733,7 +733,7 @@ h4,
 /* --- EXPERIENCE SECTION --- */
 .timeline {
     position: relative;
-    max-width: 800px;
+    max-width: 960px;
     margin: 0 auto;
     padding-left: 40px;
 }
@@ -823,6 +823,141 @@ h4,
 
 .timeline-end {
     padding-top: 20px;
+}
+
+/* --- HACKATHON JOURNEY GRID --- */
+.hackathon-intro {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 18px;
+}
+
+.hackathon-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.hackathon-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(0, 245, 255, 0.16);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hackathon-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(0, 245, 255, 0.12);
+}
+
+.hackathon-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.hack-badge {
+    font-family: var(--font-heading);
+    font-size: 0.68rem;
+    letter-spacing: 1px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(0, 245, 255, 0.08);
+    border: 1px solid rgba(0, 245, 255, 0.35);
+    color: var(--primary);
+}
+
+.hack-badge--new {
+    background: rgba(255, 0, 255, 0.1);
+    border-color: rgba(255, 0, 255, 0.45);
+    color: var(--accent);
+}
+
+.hack-loc {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.hack-loc i {
+    color: var(--primary);
+    font-size: 0.75rem;
+}
+
+.hackathon-card h4 {
+    color: var(--text-main);
+    font-size: 1rem;
+    margin: 2px 0 0;
+}
+
+.hack-org {
+    color: var(--primary);
+    font-size: 0.8rem;
+    opacity: 0.9;
+}
+
+.hackathon-thumbs {
+    margin: 4px 0 6px;
+}
+
+.hackathon-thumbs img {
+    height: 92px;
+    object-fit: cover;
+}
+
+.hackathon-thumbs img:hover,
+.hackathon-thumbs img:active {
+    transform: scale(1.08);
+    box-shadow: 0 0 18px rgba(0, 245, 255, 0.4);
+}
+
+.hack-desc {
+    color: var(--text-muted);
+    font-size: 0.86rem;
+    line-height: 1.5;
+}
+
+.photo-lightbox-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 18px;
+}
+
+.photo-lightbox-img {
+    max-width: 100%;
+    max-height: 74vh;
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 0 35px rgba(0, 245, 255, 0.18);
+    object-fit: contain;
+}
+
+.modal-action-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+    .hackathon-grid {
+        grid-template-columns: 1fr;
+    }
+    .timeline {
+        padding-left: 26px;
+    }
+    .timeline-dot {
+        left: -32px;
+    }
 }
 
 /* --- CERTIFICATIONS SECTION --- */

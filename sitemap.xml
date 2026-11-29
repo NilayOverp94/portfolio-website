@@ -6,13 +6,13 @@
   <!-- Home Page -->
   <url>
     <loc>https://nilayraj.netlify.app/</loc>
-    <lastmod>2026-07-29</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://nilayraj.netlify.app/nilay-raj-founder-jeelytics.webp</image:loc>
       <image:title>Nilay Raj — AI Engineer and Founder of JEElytics</image:title>
-      <image:caption>Nilay Raj, an 18-year-old AI Engineer, cybersecurity enthusiast, and Founder of JEElytics from New Delhi, India.</image:caption>
+      <image:caption>Nilay Raj, a 19-year-old AI Engineer, Computer Vision Builder, cybersecurity enthusiast, and Founder of JEElytics from New Delhi, India.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://nilayraj.netlify.app/nilay-raj-jeelytics-ai-edtech-platform-1.webp</image:loc>
@@ -20,8 +20,21 @@
       <image:caption>JEElytics is an AI-powered platform for JEE, BITSAT, CUET exam preparation.</image:caption>
     </image:image>
     <image:image>
+      <image:loc>https://nilayraj.netlify.app/nilay-raj-sign-to-voice-ai-1.webp</image:loc>
+      <image:title>Sign-to-Voice AI (SignPulse AI) — Built by Nilay Raj</image:title>
+      <image:caption>Real-time ASL gesture-to-text and multi-accent voice interpreter running 100% on-device with MediaPipe Hands and WebAssembly.</image:caption>
+    </image:image>
+    <image:image>
       <image:loc>https://nilayraj.netlify.app/nilay-raj-safelens-ai-cybersecurity-1.webp</image:loc>
       <image:title>SafeLens AI — Cybersecurity Project by Nilay Raj</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://nilayraj.netlify.app/nilay-raj-yugantar-scaler-hackathon-2.webp</image:loc>
+      <image:title>Nilay Raj at Yugaantar Hackathon — Scaler School of Technology 2026</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://nilayraj.netlify.app/nilay-raj-hacktoberfest-devforge-hackathon.webp</image:loc>
+      <image:title>Nilay Raj at Hacktoberfest Devforge 2026 — Bengaluru</image:title>
     </image:image>
     <image:image>
       <image:loc>https://nilayraj.netlify.app/nilay-raj-google-cybersecurity-certificate.webp</image:loc>
@@ -32,13 +45,13 @@
   <!-- About Page -->
   <url>
     <loc>https://nilayraj.netlify.app/about.html</loc>
-    <lastmod>2026-07-29</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://nilayraj.netlify.app/nilay-raj-founder-jeelytics.webp</image:loc>
       <image:title>About Nilay Raj — AI Engineer, Founder, Developer</image:title>
-      <image:caption>Nilay Raj is an 18-year-old AI Engineer and Founder of JEElytics based in New Delhi, India.</image:caption>
+      <image:caption>Nilay Raj is a 19-year-old AI Engineer and Founder of JEElytics based in New Delhi, India.</image:caption>
     </image:image>
   </url>
 
